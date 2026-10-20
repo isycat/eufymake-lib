@@ -1,0 +1,38 @@
+# Overrides on top of detekt's default rule set (buildUponDefaultConfig = true in build.gradle.kts). The same choices
+# as cardSTUDIO's config, minus its Compose exemptions.
+
+complexity:
+  LongParameterList:
+    # Parameters with defaults are optional configuration, not a burden on the caller.
+    ignoreDefaultParameters: true
+  CyclomaticComplexMethod:
+    ignoreSimpleWhenEntries: true
+  TooManyFunctions:
+    # Private helpers (a parser's steps, a writer's entries) are how a file stays readable.
+    ignorePrivate: true
+    ignoreOverridden: true
+
+empty-blocks:
+  EmptyFunctionBlock:
+    # An override that deliberately does nothing (a stream that ignores close()) is the point, not an accident.
+    ignoreOverridden: true
+
+style:
+  DestructuringDeclarationWithTooManyEntries:
+    maxDestructuringEntries: 4
+  MaxLineLength:
+    # ktlint enforces line length (max_line_length in .editorconfig): one limit, one tool.
+    active: false
+  ReturnCount:
+    # Early returns are idiomatic Kotlin: `?: return` guard clauses don't count, and a function may have three.
+    max: 3
+    excludeGuardClauses: true
+  LoopWithTooManyJumpStatements:
+    maxJumpCount: 2
+  MagicNumber:
+    # Numbers are fine where they're named: property, local and constant declarations, named arguments (the default)
+    # and enum entries, which name eufyMake's ids. Ranges are self-describing.
+    ignorePropertyDeclaration: true
+    ignoreLocalVariableDeclaration: true
+    ignoreEnums: true
+    ignoreRanges: true
