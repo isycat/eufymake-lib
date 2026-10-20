@@ -38,6 +38,15 @@ class GeometryTest {
     }
 
     @Test
+    fun `an anticlockwise image's top-left corner ends up at the footprint's bottom left`() {
+        val placement = FabricPlacement.of(bounds, Rotation.ANTICLOCKWISE, Origin.TOP_LEFT)
+        assertEquals(10.mm.units, placement.left, 1e-9)
+        assertEquals((20 + 210).mm.units, placement.top, 1e-9)
+        assertEquals(210.mm.units, placement.width, 1e-9)
+        assertEquals(297.mm.units, placement.height, 1e-9)
+    }
+
+    @Test
     fun `every rotation and origin lands back on the same footprint`() {
         for (rotation in Rotation.entries) {
             for (origin in Origin.entries) {

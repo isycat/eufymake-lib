@@ -16,7 +16,7 @@ import kotlin.test.assertEquals
 
 /**
  * Writes a project the way cardSTUDIO's eufyMake export does: one whole-page PNG per layer (white, colour, depth), the
- * page turned landscape in the bed's bottom-right corner, depth as a 0.3 mm gloss texture, on plastic at high quality,
+ * page turned landscape (anticlockwise) in the bed's bottom-right corner, depth as a 0.3 mm gloss texture, on plastic at high quality,
  * printed in sequence. It checks that sheet-sized images go through, and makes a file to open in eufyMake.
  *
  * It needs card images, so it only runs when asked:
@@ -47,7 +47,7 @@ class SheetExportTest {
             eufyMakeProject("cardSTUDIO sheet export test") {
                 this.resolution = this@SheetExportTest.resolution
                 fun LayerBuilder.page() {
-                    rotation = Rotation.CLOCKWISE
+                    rotation = Rotation.ANTICLOCKWISE
                     from(Corner.BOTTOM_RIGHT, 0.mm, 0.mm)
                 }
                 white?.let {

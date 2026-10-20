@@ -29,7 +29,7 @@ val project = eufyMakeProject("8 cards") {
 
     // One whole-page PNG per layer, the page turned landscape in the bed's bottom-right corner (the E1's 0,0).
     fun LayerBuilder.page() {
-        rotation = Rotation.CLOCKWISE
+        rotation = Rotation.ANTICLOCKWISE
         from(Corner.BOTTOM_RIGHT, 0.mm, 0.mm)
     }
     image(PngImage.read(whitePng)) { page(); ink = Ink.White() }
