@@ -66,9 +66,6 @@ to the app (e.g. `Desktop.getDesktop().open(file)`).
   - `Thumbnail` and `Images`: the project list picture.
   - `LayerReader`: canvas objects back into layers.
 
-The format itself, field by field, is written up in the
-[eufyMake .empf format doc](https://claude.ai/code/artifact/4ae43056-cc0e-4576-b601-3b2c4a03b2fc).
-
 ## Requirements
 
 JDK 21+. The only dependency is kotlinx-serialization-json.
