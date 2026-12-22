@@ -100,9 +100,3 @@ includeBuild("eufymake-lib") {
 // the module that exports
 dependencies { implementation("com.github.isycat:eufymake-lib:v1.0.0") }
 ```
-
-## Roadmap
-
-- Other beds and the rotary attachment (their eufyMake product ids aren't known yet).
-- eufyMake's custom ink mode and sticker mode.
-- Free rotation, if layouts ever need it.
